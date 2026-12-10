@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "redmine": {
+      "type": "stdio",
+      "command": "/usr/bin/socat",
+      "args": ["STDIO", "UNIX-CONNECT:/run/redmine-mcp.sock"]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=Redmine MCP server (per connection)
+
+[Service]
+# 接続ごとに使い捨ての UID で動かす
+# （ProtectSystem=strict / ProtectHome=read-only / PrivateTmp=yes / NoNewPrivileges=yes などが自動で有効になる）
+DynamicUser=yes
+
+ExecStart=/opt/redmine-mcp/redmine-mcp
+# %d は Credential のディレクトリ（$CREDENTIALS_DIRECTORY）。キーそのものは環境変数に入れない
+Environment=REDMINE_APIKEY_FILE=%d/redmine-apikey
+# make install で環境変数 REDMINE_BASEURL の値に置き換える
+Environment=REDMINE_BASEURL=@REDMINE_BASEURL@
+
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+
+# /etc/credstore.encrypted/redmine-apikey を復号して $CREDENTIALS_DIRECTORY に置く
+LoadCredentialEncrypted=redmine-apikey
+
+# DynamicUser の既定（read-only）ではなく、/home などを見えなくする
+ProtectHome=yes

@@ -1,0 +1,22 @@
+[Unit]
+Description=Redmine MCP server (per connection)
+
+[Service]
+ExecStart=%h/.local/bin/redmine-mcp
+# %d は Credential のディレクトリ（$CREDENTIALS_DIRECTORY）。キーそのものは環境変数に入れない
+Environment=REDMINE_APIKEY_FILE=%d/redmine-apikey
+# make install-user で環境変数 REDMINE_BASEURL の値に置き換える
+Environment=REDMINE_BASEURL=@REDMINE_BASEURL@
+
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+
+# systemd-creds --user encrypt で作った Credential を復号して $CREDENTIALS_DIRECTORY に置く
+LoadCredentialEncrypted=redmine-apikey:%h/.config/credstore.encrypted/redmine-apikey
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+# yes だと /run/user も隠れて $CREDENTIALS_DIRECTORY が読めなくなるので read-only
+ProtectHome=read-only
+PrivateTmp=yes

@@ -1,0 +1,13 @@
+[Unit]
+Description=Redmine MCP server socket
+
+[Socket]
+ListenStream=/run/redmine-mcp.sock
+# 接続できるのはエージェントを動かすユーザーだけ（make install で置き換える）
+SocketUser=@CLIENT_USER@
+SocketGroup=root
+SocketMode=0600
+Accept=yes
+
+[Install]
+WantedBy=sockets.target

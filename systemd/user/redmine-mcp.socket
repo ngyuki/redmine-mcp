@@ -1,0 +1,11 @@
+[Unit]
+Description=Redmine MCP server socket
+
+[Socket]
+# %t = $XDG_RUNTIME_DIR (/run/user/$UID)
+ListenStream=%t/redmine-mcp.sock
+SocketMode=0600
+Accept=yes
+
+[Install]
+WantedBy=sockets.target
